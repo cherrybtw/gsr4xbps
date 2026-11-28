@@ -1,6 +1,6 @@
 # Template file for 'gpu-screen-recorder'
 pkgname=gpu-screen-recorder
-version=6.1.7
+version=6.2.0
 revision=1
 build_style=meson
 hostmakedepends="meson ninja pkg-config wayland-devel"
@@ -13,7 +13,7 @@ maintainer="cherrybtw <cherrybtw@proton.me>"
 license="GPL-3.0-only"
 homepage="https://git.dec05eba.com/gpu-screen-recorder/about"
 distfiles="https://dec05eba.com/snapshot/gpu-screen-recorder.git.${version}.tar.gz"
-checksum=17be095ed8c6200c467c1477cc127c97b056b25071443d015e0ef026cf3fcd73
+checksum=888a297e5141c5f29d545953ac0d5ae46233244fa2e1d2574e7be21bd17a3c45
 depends="libcap-progs"
 
 post_patch() {

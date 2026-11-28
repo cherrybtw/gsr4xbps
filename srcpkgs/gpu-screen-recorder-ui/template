@@ -4,9 +4,9 @@ version=2.0.0
 revision=1
 build_style=meson
 hostmakedepends="pkg-config meson desktop-file-utils wayland-devel"
-makedepends="pango-devel libX11-devel libXrandr-devel libXrender-devel libXcomposite-devel
+makedepends="ffmpeg6-devel pango-devel libX11-devel libXrandr-devel libXrender-devel libXcomposite-devel
 	libXfixes-devel libXext-devel libXi-devel libXcursor-devel libxkbcommon-devel 
-	libglvnd-devel pulseaudio-devel libdrm-devel dbus-devel libcap-devel wayland-devel"
+	libglvnd-devel pulseaudio-devel libdrm-devel libva-devel dbus-devel libcap-devel wayland-devel"
 depends="gpu-screen-recorder gpu-screen-recorder-notification"
 short_desc="ShadowPlay-like UI for gpu-screen-recorder"
 maintainer="cherrybtw <cherrybtw@proton.me>"
@@ -17,5 +17,32 @@ checksum=495a628de3d288a25d3eb402b5f0ff6c8741eb9f196035e87895a6e4bb353c54
 
 post_patch() {
 	vsed -i "s/meson.add_install_script/# meson.add_install_script/" meson.build
+
+    for tool in \
+        gsr-video-player \
+        gsr-video-thumbnailer \
+        gsr-video-editor \
+        gsr-video-metadata
+    do
+        vsed -i \
+            "s|join_paths(gsr_ui_resources_path, 'tools')|join_paths(prefix, 'libexec', 'gsr-ui', 'tools')|" \
+            "tools/$tool/meson.build"
+    done
+
+    vsed -i \
+        's|this->resources_path + "tools/gsr-video-editor"|"/usr/libexec/gsr-ui/tools/gsr-video-editor"|' \
+        src/Overlay.cpp
+
+    vsed -i \
+        's|resources_path + "tools/gsr-video-player"|"/usr/libexec/gsr-ui/tools/gsr-video-player"|' \
+        src/Overlay.cpp
+
+    vsed -i \
+        's|resources_path + "tools/gsr-video-thumbnailer"|"/usr/libexec/gsr-ui/tools/gsr-video-thumbnailer"|' \
+        src/Overlay.cpp
+
+	vsed -i \
+        's|resources_path + "tools/gsr-video-metadata"|"/usr/libexec/gsr-ui/tools/gsr-video-metadata"|' \
+        src/Overlay.cpp
 }
 

@@ -1,6 +1,6 @@
 # Template file for 'gpu-screen-recorder-ui'
 pkgname=gpu-screen-recorder-ui
-version=2.0.0
+version=2.0.1
 revision=1
 build_style=meson
 hostmakedepends="pkg-config meson desktop-file-utils wayland-devel"
@@ -13,36 +13,9 @@ maintainer="cherrybtw <cherrybtw@proton.me>"
 license="GPL-3.0-only, OFL-1.1, CC-BY-SA-3.0, CC0-1.0, CC-BY-4.0"
 homepage="https://git.dec05eba.com/gpu-screen-recorder-ui/about"
 distfiles="https://dec05eba.com/snapshot/gpu-screen-recorder-ui.git.${version}.tar.gz"
-checksum=495a628de3d288a25d3eb402b5f0ff6c8741eb9f196035e87895a6e4bb353c54
+checksum=86b77ded6cdd248c7f6d908339e996c70144105af12a3ad78747d4765cb1c40c
 
 post_patch() {
 	vsed -i "s/meson.add_install_script/# meson.add_install_script/" meson.build
-
-    for tool in \
-        gsr-video-player \
-        gsr-video-thumbnailer \
-        gsr-video-editor \
-        gsr-video-metadata
-    do
-        vsed -i \
-            "s|join_paths(gsr_ui_resources_path, 'tools')|join_paths(prefix, 'libexec', 'gsr-ui', 'tools')|" \
-            "tools/$tool/meson.build"
-    done
-
-    vsed -i \
-        's|this->resources_path + "tools/gsr-video-editor"|"/usr/libexec/gsr-ui/tools/gsr-video-editor"|' \
-        src/Overlay.cpp
-
-    vsed -i \
-        's|resources_path + "tools/gsr-video-player"|"/usr/libexec/gsr-ui/tools/gsr-video-player"|' \
-        src/Overlay.cpp
-
-    vsed -i \
-        's|resources_path + "tools/gsr-video-thumbnailer"|"/usr/libexec/gsr-ui/tools/gsr-video-thumbnailer"|' \
-        src/Overlay.cpp
-
-	vsed -i \
-        's|resources_path + "tools/gsr-video-metadata"|"/usr/libexec/gsr-ui/tools/gsr-video-metadata"|' \
-        src/Overlay.cpp
 }
 
